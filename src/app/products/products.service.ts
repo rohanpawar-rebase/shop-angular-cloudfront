@@ -41,11 +41,12 @@ export class ProductsService extends ApiService {
         'Endpoint "bff" is disabled. To enable change your environment.ts config',
       );
       return this.http
-        .get<Product[]>('/assets/products.json')
+        .get<Product[]>('https://o7qt5wjdtj.execute-api.us-east-1.amazonaws.com/prod/products')
         .pipe(
-          map(
-            (products) => products.find((product) => product.id === id) || null,
-          ),
+          map((response: any) => {
+            const products: Product[] = response.body;
+            return products.find((product) => product.id === id) || null;
+          })
         );
     }
 
@@ -60,7 +61,9 @@ export class ProductsService extends ApiService {
       console.warn(
         'Endpoint "bff" is disabled. To enable change your environment.ts config',
       );
-      return this.http.get<Product[]>('/assets/products.json');
+      return this.http.get<Product[]>('https://o7qt5wjdtj.execute-api.us-east-1.amazonaws.com/prod/products').pipe(
+        map((response: any) => response.body) // extract body as array
+      );
     }
 
     const url = this.getUrl('bff', 'products');

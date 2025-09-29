@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "https://o7qt5wjdtj.execute-api.us-east-1.amazonaws.com/prod/",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}
