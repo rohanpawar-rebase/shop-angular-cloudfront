@@ -6,11 +6,13 @@ import { map } from 'rxjs/operators';
 import { Product } from './product.interface';
 
 import { ApiService } from '../core/api.service';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductsService extends ApiService {
+  productsApiUrl = environment.apiEndpoints.product;
   createNewProduct(product: Product): Observable<Product> {
     if (!this.endpointEnabled('bff')) {
       console.warn(
@@ -41,10 +43,10 @@ export class ProductsService extends ApiService {
         'Endpoint "bff" is disabled. To enable change your environment.ts config',
       );
       return this.http
-        .get<Product[]>('https://o7qt5wjdtj.execute-api.us-east-1.amazonaws.com/prod/products')
+        .get<Product[]>(this.productsApiUrl + '/products')
         .pipe(
           map((response: any) => {
-            const products: Product[] = response.body;
+            const products: Product[] = response;
             return products.find((product) => product.id === id) || null;
           })
         );
@@ -61,8 +63,8 @@ export class ProductsService extends ApiService {
       console.warn(
         'Endpoint "bff" is disabled. To enable change your environment.ts config',
       );
-      return this.http.get<Product[]>('https://o7qt5wjdtj.execute-api.us-east-1.amazonaws.com/prod/products').pipe(
-        map((response: any) => response.body) // extract body as array
+      return this.http.get<Product[]>(this.productsApiUrl + '/products').pipe(
+        map((response: any) => response) 
       );
     }
 
